@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RRAI Customer Portal
 
-## Getting Started
+The citizen-facing emergency intake portal for **RRAI (Royalty Rescue AI)**. People report an emergency through a short, validated form and get a reference number back. The API lives in [RRAI-ENGINE](https://github.com/tarun0306/RRAI-ENGINE).
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js_14-000000?logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white) ![Zod](https://img.shields.io/badge/Zod-3E67B1?logo=zod&logoColor=white)
+
+## Features
+
+- **Emergency intake form** (`components/EmergencyIntakeForm.tsx`) built with React Hook Form and Zod: caller details, location and LGA, emergency type, complaint, people affected, preferred language, and required consent.
+- **Confirmation screen** showing the incident reference number after submission.
+- **Fallback banner** listing emergency phone numbers so people always have another way to get help.
+- **Translatable text** with `next-intl` (`messages/en.json`).
+- **Accessible UI components** from shadcn/ui on Radix primitives.
+- **Development API stub** at `app/api/incidents/route.ts` that validates the request and returns a synthetic response, so the UI works without the backend.
+
+## Run locally
 
 ```bash
+npm install
+cp .env.local.example .env.local   # optional
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Leave `NEXT_PUBLIC_API_URL` empty to use the built-in stub, or set it to the RRAI-ENGINE URL (for example http://localhost:8080) to use the real API.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech stack
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · shadcn/ui · Radix UI · React Hook Form · Zod · next-intl
